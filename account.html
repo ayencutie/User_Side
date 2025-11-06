@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Account Settings – Barangay Ilaya Health Center</title>
+  <link rel="stylesheet" href="account.css" />
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="logo">
+      <img src="https://i.ibb.co/qFPvFtms/167565708-10159274632132790-1386372340681598199-n-removebg-preview.png" alt="Logo">
+      <h1>BARANGAY ILAYA HEALTH CENTER</h1>
+    </div>
+    <nav>
+      <ul>
+        <li><a href="new landing page.html">HOME</a></li>
+        <li><a href="new about us.html">ABOUT US</a></li>
+        <li><a href="new services.html">SERVICES</a></li>
+
+        <li class="dropdown">
+          <button class="dropbtn" id="menuButton">MENU ▼</button>
+          <div class="dropdown-content" id="dropdownMenu">
+            <a href="book appointment.html">Book Appointment</a>
+            <a href="my_appointment.html">My Appointment</a>
+            <a href="inbox.html">Inbox</a>
+            <a href="account_settings.html" class="active">Account</a>
+          </div>
+        </li>
+
+        <li><a href="logout.php" class="logout-btn">LOG OUT</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="account-container">
+    <h2>Account Settings</h2>
+
+    <div class="account-info">
+      <h3>Personal Information</h3>
+      <p><strong>Full Name:</strong> <span id="fullName">Juan Dela Cruz</span></p>
+      <p><strong>Address:</strong> <span id="address">123 Barangay Ilaya St., City</span></p>
+      <p><strong>Birthdate:</strong> <span id="birthdate">01/01/1990</span></p>
+      <p><strong>Phone Number:</strong> <span id="phoneNumber">09171234567</span></p>
+      <button id="editPhoneBtn">Change Phone Number</button>
+    </div>
+
+    <div class="change-phone hidden">
+      <input type="tel" id="newPhone" placeholder="Enter new 11-digit number" pattern="[0-9]{11}" required>
+      <button id="savePhoneBtn" class="save-btn">Save</button>
+      <button id="cancelPhoneBtn" class="cancel-btn">Cancel</button>
+    </div>
+
+    <div class="change-password">
+      <h3>Change Password</h3>
+      <button id="showPasswordBtn">Change Password</button>
+
+      <div class="password-fields hidden">
+        <input type="password" id="oldPassword" placeholder="Enter old password" required>
+        <input type="password" id="newPassword1" placeholder="Enter new password" required>
+        <input type="password" id="newPassword2" placeholder="Confirm new password" required>
+        <button id="changePasswordBtn">Save New Password</button>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const menuButton = document.getElementById('menuButton');
+    const dropdownMenu = document.getElementById('dropdownMenu');
+    if (menuButton) {
+      menuButton.addEventListener('click', () => dropdownMenu.classList.toggle('show'));
+      window.addEventListener('click', (e) => {
+        if (!menuButton.contains(e.target) && !dropdownMenu.contains(e.target)) dropdownMenu.classList.remove('show');
+      });
+    }
+
+    const editPhoneBtn = document.getElementById('editPhoneBtn');
+    const changePhoneDiv = document.querySelector('.change-phone');
+    const cancelPhoneBtn = document.getElementById('cancelPhoneBtn');
+    const savePhoneBtn = document.getElementById('savePhoneBtn');
+    const phoneNumberSpan = document.getElementById('phoneNumber');
+
+    editPhoneBtn.addEventListener('click', () => {
+      changePhoneDiv.classList.remove('hidden');
+      editPhoneBtn.style.display = 'none';
+    });
+
+    cancelPhoneBtn.addEventListener('click', () => {
+      changePhoneDiv.classList.add('hidden');
+      editPhoneBtn.style.display = 'inline-block';
+    });
+
+    savePhoneBtn.addEventListener('click', () => {
+      const newPhone = document.getElementById('newPhone').value;
+      if (!/^[0-9]{11}$/.test(newPhone)) {
+        alert("Enter a valid 11-digit phone number.");
+        return;
+      }
+      phoneNumberSpan.textContent = newPhone;
+      changePhoneDiv.classList.add('hidden');
+      editPhoneBtn.style.display = 'inline-block';
+      alert("Phone number updated!");
+    });
+
+    const showPasswordBtn = document.getElementById('showPasswordBtn');
+    const passwordFields = document.querySelector('.password-fields');
+
+    showPasswordBtn.addEventListener('click', () => {
+      passwordFields.classList.toggle('hidden');
+    });
+
+    const changePasswordBtn = document.getElementById('changePasswordBtn');
+    changePasswordBtn.addEventListener('click', () => {
+      const oldPass = document.getElementById('oldPassword').value;
+      const newPass1 = document.getElementById('newPassword1').value;
+      const newPass2 = document.getElementById('newPassword2').value;
+
+      if (!oldPass || !newPass1 || !newPass2) {
+        alert("Please fill all password fields.");
+        return;
+      }
+
+      if (newPass1 !== newPass2) {
+        alert("New passwords do not match.");
+        return;
+      }
+
+      alert("Password successfully changed!");
+      document.getElementById('oldPassword').value = '';
+      document.getElementById('newPassword1').value = '';
+      document.getElementById('newPassword2').value = '';
+      passwordFields.classList.add('hidden');
+    });
+  </script>
+
+</body>
+</html>

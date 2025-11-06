@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="log in form.css" />
+  <title>Health Center | Login</title>
+</head>
+<body>
+  <div class="container">
+    <div class="logo">
+      <img src="https://i.ibb.co/zVbCpfct/167565708-10159274632132790-1386372340681598199-n-removebg-preview.png" 
+           alt="Health Center Logo" />
+    </div>
+
+    <h2>Health Center</h2>
+
+    <form id="loginForm" action="login_process.php" method="POST">
+      <input type="text" name="email" placeholder="Email" required />
+      <input type="password" name="password" placeholder="Password" required />
+      <button type="submit">Log In</button>
+    </form>
+
+    <p>Don't have an account? <a href="sign up.html">Create one</a></p>
+  </div>
+
+  <script>
+    // For now this is a simple placeholder. Implement login_process.php to set session.
+  </script>
+</body>
+</html>

@@ -1,0 +1,69 @@
+/* my appointment.css */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", sans-serif;
+}
+
+body {
+  color: #222;
+  background: #f9f9f9;
+}
+
+/* NAVBAR */
+.navbar {
+  background-color: #009900;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 15px 60px;
+}
+.navbar .logo { display:flex; align-items:center; gap:10px; }
+.navbar .logo img { width:40px; height:40px; }
+.navbar h1 { color:#fff; font-size:20px; font-weight:700; }
+nav ul { list-style:none; display:flex; align-items:center; gap:25px; }
+
+/* dropdown / logout identical to others */
+nav ul li a { color:#fff; text-decoration:none; font-weight:600; padding:8px 14px; border-radius:5px; }
+nav ul li a:hover { background-color:#006600; color:#e0e0e0; }
+nav ul li a, .dropbtn { color:#fff; text-decoration:none; font-weight:600; padding:10px 14px; border-radius:6px; background:none; border:none; cursor:pointer; font-size:15px; transition:all .3s ease; }
+nav ul li a:hover, .dropbtn:hover { background-color:#007a00; color:#e0e0e0; }
+
+.dropdown { position:relative; }
+.dropdown-content { display:none; position:absolute; background-color:#fff; min-width:180px; box-shadow:0 4px 8px rgba(0,0,0,0.2); border-radius:8px; top:45px; right:0; z-index:10; }
+.dropdown-content a { color:#009900; padding:10px 16px; text-decoration:none; display:block; font-weight:600; border-radius:5px; }
+.dropdown-content a:hover { background-color:#f2f2f2; color:#007a00; }
+.dropdown-content.show { display:block; }
+
+.logout-btn { border:2px solid #fff; border-radius:6px; transition:0.3s; padding:10px 14px; }
+.logout-btn:hover { background-color:#007a00; border-color:#007a00; }
+
+/* appointments table */
+.content { padding:60px 20px; }
+.appointments-container { max-width:900px; margin:0 auto; background:#fff; padding:40px; border-radius:15px; box-shadow:0 8px 20px rgba(0,153,51,0.1); }
+.appointments-container h1 { text-align:center; color:#1b5e20; font-size:26px; margin-bottom:10px; }
+.appointments-container p { text-align:center; color:#555; margin-bottom:30px; }
+
+table { width:100%; border-collapse:collapse; }
+th, td { padding:14px 12px; text-align:center; border-bottom:1px solid #ccc; }
+th { background-color:#009900; color:white; font-weight:600; }
+tr:hover { background-color:#f1f8f1; }
+
+.pending, .approved, .canceled { display:inline-block; padding:5px 12px; border-radius:12px; color:#fff; font-weight:bold; font-size:14px; }
+.pending { background-color:#ff9800; }
+.approved { background-color:#4caf50; }
+.canceled { background-color:#d32f2f; }
+
+.edit-btn, .cancel-btn { padding:6px 14px; border:none; border-radius:5px; color:#fff; font-weight:600; cursor:pointer; transition:0.3s; }
+.edit-btn { background-color:#009900; }
+.edit-btn:hover { background-color:#007a00; }
+.edit-btn:disabled { background-color:#bdbdbd; cursor:not-allowed; }
+.cancel-btn { background-color:#d32f2f; }
+.cancel-btn:hover { background-color:#b71c1c; }
+
+.no-data { color:#777; font-style:italic; }
+
+@media (max-width:800px) { nav ul { gap:15px; } }
+@media (max-width:768px) { nav ul { flex-wrap:wrap; gap:10px; } }
+@media (max-width:600px) { table, th, td { font-size:12px; padding:10px 8px; } }

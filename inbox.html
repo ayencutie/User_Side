@@ -1,0 +1,76 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Inbox - Barangay Ilaya Health Center</title>
+  <link rel="stylesheet" href="inbox.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="logo">
+      <img src="https://i.ibb.co/qFPvFtms/167565708-10159274632132790-1386372340681598199-n-removebg-preview.png" alt="Logo">
+      <h1>BARANGAY ILAYA HEALTH CENTER</h1>
+    </div>
+    <nav>
+      <ul>
+        <li><a href="new landing page.html">HOME</a></li>
+        <li><a href="new about us.html">ABOUT US</a></li>
+        <li><a href="new services.html">SERVICES</a></li>
+        <li class="dropdown">
+          <button class="dropbtn" id="menuButton">MENU ▼</button>
+          <div class="dropdown-content" id="dropdownMenu">
+            <a href="book appointment.html">Book Appointment</a>
+            <a href="my_appointment.html">My Appointment</a>
+            <a href="inbox.html" class="active">Inbox</a>
+            <a href="account.html">Account</a>
+          </div>
+        </li>
+        <li><a href="logout.php" class="logout-btn">LOG OUT</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="content">
+    <div class="inbox-container">
+      <h1>Inbox</h1>
+      <div id="messagesList"></div>
+    </div>
+  </section>
+
+  <script>
+    const USER_ID = 1; // dev: replace with logged-in user id
+    async function loadMessages() {
+      const res = await fetch(`inbox.php?user_id=${USER_ID}`);
+      const msgs = await res.json();
+      const container = document.getElementById('messagesList');
+      container.innerHTML = '';
+      if (!msgs || msgs.length === 0) { container.innerHTML = '<p>No messages.</p>'; return; }
+      msgs.forEach(m => {
+        const card = document.createElement('div');
+        card.className = 'message-card' + (m.is_read ? ' read':'');
+        card.innerHTML = `
+          <h4>${m.title}</h4>
+          <p class="date">${new Date(m.created_at).toLocaleString()}</p>
+          <p>${m.body}</p>
+          <button data-id="${m.id}" class="mark-read">${m.is_read ? 'Read' : 'Mark as read'}</button>
+        `;
+        container.appendChild(card);
+      });
+      document.querySelectorAll('.mark-read').forEach(b => b.addEventListener('click', async (e) => {
+        const id = e.target.dataset.id;
+        await fetch('mark_message_read.php', {
+          method:'POST',
+          headers:{'Content-Type':'application/json'},
+          body: JSON.stringify({user_id: USER_ID, message_id: id})
+        });
+        loadMessages();
+      }));
+    }
+    loadMessages();
+
+    const menuButton = document.getElementById('menuButton');
+    const dropdownMenu = document.getElementById('dropdownMenu');
+    if (menuButton) { menuButton.addEventListener('click', () => dropdownMenu.classList.toggle('show')); window.addEventListener('click', (e)=>{ if (!menuButton.contains(e.target) && !dropdownMenu.contains(e.target)) dropdownMenu.classList.remove('show'); }); }
+  </script>
+</body>
+</html>

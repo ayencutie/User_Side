@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Book Appointment – Barangay Ilaya Health Center</title>
+  <link rel="stylesheet" href="book appointment.css" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="logo">
+      <img src="https://i.ibb.co/qFPvFtms/167565708-10159274632132790-1386372340681598199-n-removebg-preview.png" alt="Logo">
+      <h1>BARANGAY ILAYA HEALTH CENTER</h1>
+    </div>
+    <nav>
+      <ul>
+        <li><a href="new landing page.html">HOME</a></li>
+        <li><a href="new about us.html">ABOUT US</a></li>
+        <li><a href="new services.html">SERVICES</a></li>
+
+        <!-- MENU DROPDOWN -->
+        <li class="dropdown">
+          <button class="dropbtn" id="menuButton">MENU ▼</button>
+          <div class="dropdown-content" id="dropdownMenu">
+            <a href="book appointment.html" class="active">Book Appointment</a>
+            <a href="my_appointment.html">My Appointment</a>
+            <a href="inbox.html">Inbox</a>
+            <a href="account.html">Account</a>
+          </div>
+        </li>
+
+        <li><a href="logout.php" class="logout-btn">LOG OUT</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- BOOKING -->
+  <section class="content">
+    <div class="booking-container">
+      <h1>BOOK AN APPOINTMENT</h1>
+      <p>Select a service and available time slot below.</p>
+
+      <h3>Select a Service</h3>
+      <div class="services-grid" id="services">
+        <div class="service-card" data-service="Immunization"><h4>Immunization</h4><p>Free vaccines for all.</p></div>
+        <div class="service-card" data-service="Medical Certificate"><h4>Medical Certificate</h4><p>Certified medical documentation.</p></div>
+        <div class="service-card" data-service="Pre Natal / Post Natal"><h4>Pre Natal / Post Natal</h4><p>Care before and after childbirth.</p></div>
+        <div class="service-card" data-service="Diagnostic"><h4>Diagnostic</h4><p>Basic diagnostic tests.</p></div>
+        <div class="service-card" data-service="Outpatient Consultation"><h4>Outpatient Consultation</h4><p>Consultations for illnesses.</p></div>
+        <div class="service-card" data-service="Death Certificate / Burial"><h4>Death Certificate / Burial</h4><p>Processing and certification.</p></div>
+        <div class="service-card" data-service="Greencard / Hospitalization"><h4>Greencard / Hospitalization</h4><p>Assistance in applying programs.</p></div>
+        <div class="service-card" data-service="Dental Care"><h4>Dental Care</h4><p>Free checkups and extractions.</p></div>
+        <div class="service-card" data-service="Family Planning"><h4>Family Planning</h4><p>Modern family planning services.</p></div>
+      </div>
+
+      <h3>Available Time Slots</h3>
+      <div id="time-grid" class="time-grid"></div>
+
+      <button class="submit-btn" id="submitAppointmentBtn">Submit Appointment</button>
+    </div>
+  </section>
+
+  <!-- SCRIPT: timeslots + date + book POST -->
+  <script>
+  // DEV: replace USER_ID with actual logged-in user id
+  const USER_ID = 1;
+
+  const timeGrid = document.getElementById("time-grid");
+  const startMinutes = 8*60, endMinutes = 17*60;
+
+  // inject date selector
+  const bookingContainer = document.querySelector('.booking-container');
+  const dateRow = document.createElement('div');
+  dateRow.style.margin = '10px 0 20px';
+  dateRow.innerHTML = `<label for="bookDate" style="font-weight:600;color:#1b5e20;">Choose date: </label>
+    <input type="date" id="bookDate" min="${new Date().toISOString().split('T')[0]}" />`;
+  bookingContainer.insertBefore(dateRow, document.getElementById('time-grid'));
+
+  const bookDateInput = document.getElementById('bookDate');
+  bookDateInput.value = new Date().toISOString().split('T')[0];
+
+  function formatTime(h,m) {
+    const suffix = h >= 12 ? "PM":"AM";
+    const hr = h % 12 || 12;
+    return `${hr}:${String(m).padStart(2,'0')} ${suffix}`;
+  }
+
+  function buildTimeGrid() {
+    timeGrid.innerHTML = '';
+    for (let t = startMinutes; t < endMinutes; t += 10) {
+      const hours = Math.floor(t/60), mins = t%60;
+      const next = t+10;
+      const nextH = Math.floor(next/60), nextM = next%60;
+      const label = `${formatTime(hours, mins)} - ${formatTime(nextH, nextM)}`;
+      const div = document.createElement('div');
+      div.className = 'time-slot';
+      div.textContent = label;
+      div.dataset.start = `${String(hours).padStart(2,'0')}:${String(mins).padStart(2,'0')}:00`;
+      div.dataset.end = `${String(nextH).padStart(2,'0')}:${String(nextM).padStart(2,'0')}:00`;
+      div.onclick = () => selectTime(div);
+      timeGrid.appendChild(div);
+    }
+  }
+  buildTimeGrid();
+
+  let selectedService = '';
+  document.querySelectorAll('.service-card').forEach(card => {
+    card.addEventListener('click', () => {
+      document.querySelectorAll('.service-card').forEach(c => c.classList.remove('selected'));
+      card.classList.add('selected');
+      selectedService = card.getAttribute('data-service');
+    });
+  });
+
+  let selectedTimeSlot = null;
+  function selectTime(slot) {
+    document.querySelectorAll('.time-slot').forEach(s => s.classList.remove('selected'));
+    slot.classList.add('selected');
+    selectedTimeSlot = slot;
+  }
+
+  async function submitAppointment() {
+    if (!selectedService) { alert('Please select a service.'); return; }
+    if (!selectedTimeSlot) { alert('Please select a time slot.'); return; }
+    const date = bookDateInput.value;
+    if (!date) { alert('Please choose a date.'); return; }
+
+    const payload = {
+      user_id: USER_ID,
+      service: selectedService,
+      date: date,
+      start_time: selectedTimeSlot.dataset.start,
+      end_time: selectedTimeSlot.dataset.end
+    };
+
+    try {
+      const res = await fetch('book_appointment.php', {
+        method: 'POST',
+        headers: {'Content-Type':'application/json'},
+        body: JSON.stringify(payload)
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        alert(data.error || 'Failed to book appointment.');
+        return;
+      }
+      alert('✅ Appointment booked — status: Pending.');
+      window.location.href = 'my_appointment.html';
+    } catch (err) {
+      console.error(err);
+      alert('Network error.');
+    }
+  }
+
+  document.getElementById('submitAppointmentBtn').addEventListener('click', submitAppointment);
+
+  // dropdown menu handler
+  const menuButton = document.getElementById('menuButton');
+  const dropdownMenu = document.getElementById('dropdownMenu');
+  if (menuButton) {
+    menuButton.addEventListener('click', () => dropdownMenu.classList.toggle('show'));
+    window.addEventListener('click', (e) => {
+      if (!menuButton.contains(e.target) && !dropdownMenu.contains(e.target)) {
+        dropdownMenu.classList.remove('show');
+      }
+    });
+  }
+  </script>
+
+</body>
+</html>

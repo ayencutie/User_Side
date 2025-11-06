@@ -1,0 +1,18 @@
+/* inbox.css */
+body { font-family: 'Segoe UI', sans-serif; background:#f9f9f9; color:#222; }
+.navbar { background-color:#009900; display:flex; align-items:center; justify-content:space-between; padding:15px 60px; }
+.navbar .logo { display:flex; align-items:center; gap:10px; }
+.navbar .logo img { width:40px; height:40px; }
+.navbar h1 { color:#fff; font-size:20px; font-weight:700; }
+nav ul { list-style:none; display:flex; align-items:center; gap:25px; }
+.dropbtn, nav ul li a { color:#fff; text-decoration:none; font-weight:600; padding:10px 14px; border-radius:6px; background:none; border:none; cursor:pointer; font-size:15px; }
+.dropdown-content { display:none; position:absolute; background:#fff; min-width:180px; box-shadow:0 4px 8px rgba(0,0,0,0.2); border-radius:8px; top:45px; right:0; z-index:10; }
+.dropdown-content.show { display:block; }
+.content { padding:60px 20px; max-width:1000px; margin:0 auto; }
+.inbox-container { background:#fff; padding:30px; border-radius:12px; box-shadow:0 8px 20px rgba(0,153,51,0.08); }
+.inbox-container h1 { color:#1b5e20; margin-bottom:12px; }
+.message-card { border-bottom:1px solid #eee; padding:12px 0; }
+.message-card h4 { color:#1b5e20; margin-bottom:6px; }
+.message-card .date { font-size:12px; color:#777; margin-bottom:8px; }
+.message-card.read { opacity:0.7; }
+button.mark-read { background:#009900; color:#fff; border:none; padding:8px 12px; border-radius:6px; cursor:pointer; margin-top:8px; }

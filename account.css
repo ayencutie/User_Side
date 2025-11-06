@@ -1,0 +1,59 @@
+/* account.css */
+* { margin:0; padding:0; box-sizing:border-box; font-family:'Segoe UI',sans-serif; }
+body { min-height:100vh; background: linear-gradient(135deg, #e8f5e9, #f1fff1); display:flex; flex-direction:column; }
+
+/* NAVBAR */
+.navbar { background-color:#009900; display:flex; align-items:center; justify-content:space-between; padding:15px 60px; }
+.navbar .logo { display:flex; align-items:center; gap:10px; } .navbar .logo img { width:40px; height:40px; } .navbar h1 { color:#fff; font-size:20px; font-weight:700; }
+nav ul { list-style:none; display:flex; align-items:center; gap:25px; }
+nav ul li a, .dropbtn { color:#fff; text-decoration:none; font-weight:600; padding:10px 14px; border-radius:6px; background:none; border:none; cursor:pointer; font-size:15px; transition:all .3s ease; }
+nav ul li a:hover, .dropbtn:hover { background-color:#007a00; color:#e0e0e0; }
+
+/* dropdown */
+.dropdown { position:relative; }
+.dropdown-content { display:none; position:absolute; background-color:#fff; min-width:180px; box-shadow:0 4px 12px rgba(0,0,0,0.2); border-radius:8px; top:100%; left:0; z-index:10; }
+.dropdown-content a { color:#009900; padding:10px 16px; text-decoration:none; display:block; font-weight:600; border-radius:5px; }
+.dropdown-content a:hover { background-color:#f2f2f2; color:#007a00; }
+.dropdown-content.show { display:block; }
+
+.logout-btn { border:2px solid #fff; border-radius:6px; transition:0.3s; padding:8px 14px; }
+.logout-btn:hover { background-color:#007a00; border-color:#007a00; }
+
+/* ACCOUNT */
+.account-container { max-width:700px; margin:40px auto 60px auto; padding:40px 30px; background:rgba(255,255,255,0.85); border-radius:20px; box-shadow:0 8px 30px rgba(0,153,51,0.1); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); }
+.account-container h2 { text-align:center; font-size:28px; color:#1b5e20; margin-bottom:30px; }
+.account-container h3 { font-size:18px; color:#1b5e20; margin-bottom:12px; }
+
+.account-info { background:#f0fff0; padding:20px; border-radius:15px; margin-bottom:25px; box-shadow:0 4px 12px rgba(0,0,0,0.05); }
+.account-info p { font-size:15px; margin-bottom:10px; color:#2e7d32; }
+.account-info button { margin-top:10px; padding:8px 16px; background-color:#009900; color:#fff; border:none; border-radius:8px; font-weight:600; cursor:pointer; transition:0.3s; }
+.account-info button:hover { background-color:#007a00; }
+
+/* change phone */
+.change-phone { margin-top:20px; display:flex; gap:10px; align-items:center; }
+.change-phone input { flex:1; padding:10px; border-radius:8px; border:1px solid #b0bec5; outline:none; font-size:14px; }
+.change-phone input:focus { border-color:#2e7d32; box-shadow:0 0 6px rgba(46,125,50,0.3); }
+.change-phone button { padding:10px 16px; border:none; border-radius:8px; font-weight:600; cursor:pointer; transition:0.3s; color:#fff; }
+.change-phone .save-btn { background-color:#009900; } .change-phone .save-btn:hover { background-color:#007a00; }
+.change-phone .cancel-btn { background-color:#d32f2f; } .change-phone .cancel-btn:hover { background-color:#b71c1c; }
+
+/* change password */
+.change-password { margin-top:30px; }
+.change-password button { padding:10px 18px; background-color:#009900; color:#fff; border:none; border-radius:8px; font-weight:600; cursor:pointer; transition:0.3s; }
+.change-password button:hover { background-color:#007a00; }
+.password-fields { margin-top:15px; display:flex; flex-direction:column; gap:12px; }
+.password-fields input { padding:10px; border-radius:8px; border:1px solid #b0bec5; outline:none; font-size:14px; }
+.password-fields input:focus { border-color:#2e7d32; box-shadow:0 0 6px rgba(46,125,50,0.3); }
+.password-fields button { padding:10px 16px; background-color:#009900; color:#fff; border:none; border-radius:8px; font-weight:600; cursor:pointer; }
+.password-fields button:hover { background-color:#007a00; }
+
+.hidden { display:none; }
+
+@media (max-width:768px) {
+  .navbar { padding:12px 25px; }
+  nav ul { gap:15px; }
+  .account-container { width:90%; padding:30px; }
+  .change-phone { flex-direction:column; }
+  .change-phone input, .change-phone button { width:100%; }
+  .password-fields input, .password-fields button { width:100%; }
+}

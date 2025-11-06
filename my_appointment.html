@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Appointment – Barangay Ilaya Health Center</title>
+  <link rel="stylesheet" href="my_appointment.css" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="logo">
+      <img src="https://i.ibb.co/qFPvFtms/167565708-10159274632132790-1386372340681598199-n-removebg-preview.png" alt="Logo">
+      <h1>BARANGAY ILAYA HEALTH CENTER</h1>
+    </div>
+    <nav>
+      <ul>
+        <li><a href="new landing page.html">HOME</a></li>
+        <li><a href="new about us.html">ABOUT US</a></li>
+        <li><a href="new services.html">SERVICES</a></li>
+
+        <li class="dropdown">
+          <button class="dropbtn" id="menuButton">MENU ▼</button>
+          <div class="dropdown-content" id="dropdownMenu">
+            <a href="book appointment.html">Book Appointment</a>
+            <a href="my_appointment.html">My Appointment</a>
+            <a href="inbox.html">Inbox</a>
+            <a href="account.html">Account</a>
+          </div>
+        </li>
+
+        <li><a href="logout.php" class="logout-btn">LOG OUT</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- MAIN -->
+  <section class="content">
+    <div class="appointments-container">
+      <h1>My Appointments</h1>
+      <p>Here are the appointments you have booked.</p>
+
+      <table id="appointmentsTable">
+        <thead>
+          <tr>
+            <th>Service</th>
+            <th>Time</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- Appointments will appear here -->
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <script>
+    const USER_ID = 1; // dev replace with session user id
+    const tableBody = document.querySelector("#appointmentsTable tbody");
+
+    async function loadAppointments() {
+      try {
+        const res = await fetch(`get_appointments.php?user_id=${USER_ID}`);
+        const appts = await res.json();
+        render(appts);
+      } catch (err) {
+        console.error(err);
+        tableBody.innerHTML = '<tr><td colspan="4">Error loading appointments</td></tr>';
+      }
+    }
+
+    function render(appts) {
+      tableBody.innerHTML = '';
+      if (!appts || appts.length === 0) {
+        tableBody.innerHTML = `<tr><td colspan="4" class="no-data">No appointments booked yet.</td></tr>`;
+        return;
+      }
+
+      appts.forEach((appt) => {
+        const row = document.createElement('tr');
+        const editDisabled = (appt.status === 'Canceled' || appt.status === 'Approved') ? 'disabled' : '';
+        row.innerHTML = `
+          <td>${appt.service}</td>
+          <td>${formatDateTime(appt.date, appt.start_time)} - ${formatTimeFromTime(appt.end_time)}</td>
+          <td><span class="${appt.status.toLowerCase()}">${appt.status}</span></td>
+          <td>
+            <button class="edit-btn" ${editDisabled} data-id="${appt.id}">Edit</button>
+            <button class="cancel-btn" data-id="${appt.id}">Cancel</button>
+          </td>`;
+        tableBody.appendChild(row);
+      });
+
+      // bind events
+      document.querySelectorAll('.cancel-btn').forEach(btn => {
+        btn.addEventListener('click', async (e) => {
+          const id = e.target.dataset.id;
+          if (!confirm('Cancel this appointment?')) return;
+          const res = await fetch('cancel_appointment.php', {
+            method: 'POST',
+            headers: {'Content-Type':'application/json'},
+            body: JSON.stringify({user_id: USER_ID, appointment_id: id})
+          });
+          const data = await res.json();
+          if (data.success) { alert('Appointment canceled.'); loadAppointments(); } else alert(data.error || data.message || 'Failed');
+        });
+      });
+
+      document.querySelectorAll('.edit-btn').forEach(btn => {
+        btn.addEventListener('click', async (e) => {
+          const id = e.target.dataset.id;
+          const newDate = prompt('New date (YYYY-MM-DD):');
+          if (!newDate) return;
+          const newStart = prompt('New start time (HH:MM:SS, 24-hour):','10:00:00');
+          const newEnd = prompt('New end time (HH:MM:SS, 24-hour):','10:10:00');
+          if (!newStart || !newEnd) return;
+          const res = await fetch('update_appointment.php', {
+            method: 'POST',
+            headers: {'Content-Type':'application/json'},
+            body: JSON.stringify({user_id: USER_ID, appointment_id: id, date: newDate, start_time: newStart, end_time: newEnd})
+          });
+          const data = await res.json();
+          if (data.success) { alert('Appointment updated (still Pending).'); loadAppointments(); }
+          else alert(data.error || 'Failed to update');
+        });
+      });
+    }
+
+    function formatDateTime(date, start_time) {
+      const d = new Date(date + 'T' + start_time);
+      return d.toLocaleDateString() + ' ' + d.toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'});
+    }
+    function formatTimeFromTime(t) {
+      const d = new Date('1970-01-01T' + t);
+      return d.toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'});
+    }
+
+    loadAppointments();
+
+    // dropdown script
+    const menuButton = document.getElementById('menuButton');
+    const dropdownMenu = document.getElementById('dropdownMenu');
+    if (menuButton) {
+      menuButton.addEventListener('click', () => dropdownMenu.classList.toggle('show'));
+      window.addEventListener('click', (e) => {
+        if (!menuButton.contains(e.target) && !dropdownMenu.contains(e.target)) {
+          dropdownMenu.classList.remove('show');
+        }
+      });
+    }
+  </script>
+
+</body>
+</html>

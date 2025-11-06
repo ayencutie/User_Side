@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ilaya Health Center – Make a Booking</title>
+  <link rel="stylesheet" href="new landing page.css" />
+</head>
+<body>
+
+  <!-- ✅ MAIN NAV -->
+  <header class="navbar">
+    <div class="logo">
+      <img src="https://i.ibb.co/qFPvFtms/167565708-10159274632132790-1386372340681598199-n-removebg-preview.png" alt="Logo">
+      <h1>BARANGAY ILAYA HEALTH CENTER</h1>
+    </div>
+    <nav>
+      <ul>
+        <li><a href="new landing page.html">HOME</a></li>
+        <li><a href="new about us.html">ABOUT US</a></li>
+        <li><a href="new services.html">SERVICES</a></li>
+
+        <!-- ✅ CLICKABLE MENU DROPDOWN -->
+        <li class="dropdown">
+          <button class="dropbtn" id="menuButton">MENU ▼</button>
+          <div class="dropdown-content" id="dropdownMenu">
+            <a href="book appointment.html">Book Appointment</a>
+            <a href="my_appointment.html">My Appointment</a>
+            <a href="inbox.html">Inbox</a>
+            <a href="account.html">Account</a>
+          </div>
+        </li>
+
+        <!-- ✅ LOGOUT BUTTON -->
+        <li><a href="landing_page.html" class="logout-btn">LOG OUT</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- ✅ HERO SECTION -->
+  <section class="hero">
+    <div class="overlay">
+      <div class="hero-text">
+        <h2>MAKE A<br><span>BOOKING</span></h2>
+        <p>Now, you can get expert advice and schedule an appointment online.</p>
+        <a href="book appointment.html" class="book-btn">BOOK APPOINTMENT</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ✅ TESTIMONIALS SECTION -->
+  <section class="testimonials">
+    <h2>What Our Patients Say</h2>
+    <div class="testimonial-grid">
+      <div class="testimonial-card">
+        <p class="quote">“Napakadaling magpa-book online, hindi na kailangang pumila.”</p>
+        <p class="author">— Maria L.</p>
+      </div>
+      <div class="testimonial-card">
+        <p class="quote">“Mabait at maasikaso ang mga staff. Salamat Barangay Ilaya Health Center!”</p>
+        <p class="author">— Ruel D.</p>
+      </div>
+      <div class="testimonial-card">
+        <p class="quote">“Malinis at maayos ang pasilidad. Highly recommended!”</p>
+        <p class="author">— Ana G.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- MENU DROPDOWN SCRIPT -->
+  <script>
+    const menuButton = document.getElementById('menuButton');
+    const dropdownMenu = document.getElementById('dropdownMenu');
+    if (menuButton) {
+      menuButton.addEventListener('click', () => dropdownMenu.classList.toggle('show'));
+      window.addEventListener('click', (e) => {
+        if (!menuButton.contains(e.target) && !dropdownMenu.contains(e.target)) {
+          dropdownMenu.classList.remove('show');
+        }
+      });
+    }
+  </script>
+
+</body>
+</html>
